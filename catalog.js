@@ -66,17 +66,36 @@ const ZC = (() => {
   return { load, latest, media, icon, esc, size, counted, safeUrl, L, visible };
 })();
 
-// Startseite: App-Kacheln aus dem Katalog (wenn erreichbar; sonst bleiben die festen Kacheln)
+// Startseite: App-Kacheln aus dem Katalog, nach Bereichen sortiert (Webseite 2.0); ohne Verbindung bleiben die festen Kacheln
 (async () => {
   const box = document.getElementById('appsLive'); if (!box) return;
+  // Bereiche — Zuordnung über die Kategorie im Store (unbekannte Kategorien landen bei „Weitere")
+  const GROUPS = [
+    { id: 'talk', de: 'Kommunikation', en: 'Communication', cats: ['Kommunikation', 'Soziale Netze'] },
+    { id: 'day', de: 'Alltag & Organisation', en: 'Everyday & organisation', cats: ['Produktivität', 'Werkzeuge', 'Personalisierung', 'Sicherheit', 'Bildung'] },
+    { id: 'media', de: 'Fotos, Wetter & unterwegs', en: 'Photos, weather & on the go', cats: ['Fotografie', 'Wetter', 'Navigation', 'Foto & Video', 'Unterhaltung'] },
+    { id: 'health', de: 'Gesundheit & Wohlbefinden', en: 'Health & wellbeing', cats: ['Gesundheit & Fitness', 'Gesundheit'] },
+    { id: 'games', de: 'Spiele & Arcade', en: 'Games & Arcade', cats: [] },
+    { id: 'more', de: 'Weitere', en: 'More', cats: [] },
+  ];
+  const groupOf = (a) => a.kind === 'game' ? 'games' : (GROUPS.find((g) => g.cats.includes(a.category)) || { id: 'more' }).id;
+  const tile = (a) => {
+    const soon = a.status === 'announced', beta = a.status === 'beta';
+    return `<a class="glass app-tile reveal" href="store.html#app=${encodeURIComponent(a.id)}">${ZC.icon(a)}<b>${ZC.esc(a.name)}</b>
+      <small>${ZC.esc(a.subtitle || '')}</small>${soon ? '<span class="chip soon"><span lang="de">BALD</span><span lang="en">SOON</span></span>' : beta ? '<span class="chip beta">BETA</span>' : ''}</a>`;
+  };
   try {
     const d = await ZC.load();
     const list = d.apps.filter((a) => a.id !== 'store');
     if (!list.length) return;
-    box.innerHTML = list.map((a) => {
-      const soon = a.status === 'announced', beta = a.status === 'beta';
-      return `<a class="glass app-tile in" href="store.html#app=${encodeURIComponent(a.id)}">${ZC.icon(a)}<b>${ZC.esc(a.name)}</b>
-        <small>${ZC.esc(a.subtitle || '')}</small>${soon ? '<span class="chip soon"><span lang="de">BALD</span><span lang="en">SOON</span></span>' : beta ? '<span class="chip beta">BETA</span>' : ''}</a>`;
+    // innerhalb eines Bereichs: erst ladbare Apps, dann Beta, dann „Demnächst" (Reihenfolge sonst wie im Store)
+    const rank = (a) => a.status === 'announced' ? 2 : a.status === 'beta' ? 1 : 0;
+    box.innerHTML = GROUPS.map((g) => {
+      const apps = list.filter((a) => groupOf(a) === g.id).sort((x, y) => rank(x) - rank(y));
+      if (!apps.length) return '';
+      return `<div class="app-group"><h3 class="reveal"><span lang="de">${g.de}</span><span lang="en">${g.en}</span><small>${apps.length}</small></h3>
+        <div class="apps-grid">${apps.map(tile).join('')}</div></div>`;
     }).join('');
+    if (window.ZReveal) window.ZReveal();
   } catch { /* feste Kacheln bleiben */ }
 })();

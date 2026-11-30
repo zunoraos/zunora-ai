@@ -32,3 +32,11 @@
   set(l);
   document.addEventListener('click', (e) => { if (e.target.closest('button.lang')) set(l === 'de' ? 'en' : 'de'); });
 })();
+// Webseite 2.0 (30.11.): Abschnitte gleiten beim Scrollen sanft herein (ohne Bibliothek; bei „weniger Bewegung" sofort sichtbar)
+(() => {
+  const els = () => document.querySelectorAll('.reveal:not(.shown)');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('.reveal').forEach((e) => e.classList.add('shown')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('shown'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  const watch = () => els().forEach((e) => io.observe(e));
+  watch(); window.ZReveal = watch;          // nach dem Nachladen (Apps, Neuigkeiten) erneut aufrufen
+})();
