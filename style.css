@@ -321,3 +321,36 @@ nav.top button.lang { border-radius: 999px; margin-left: 6px; }
 .app-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px 4px; font-size: 19px; }
 .app-group h3 small { color: var(--sub); font-weight: 500; font-size: 13px; }
 .app-group h3::before { content: ""; width: 8px; height: 22px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+
+/* ============================================================ Video-Aktion + Sterne (01.12.2026, aktion.js) */
+.stars { display: inline-block; font-size: 13px; line-height: 1; letter-spacing: 1px; white-space: nowrap;
+  background: linear-gradient(90deg, #ffb020 calc(var(--v, 0) / 5 * 100%), rgba(127, 127, 127, .38) 0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stars::before { content: '★★★★★'; }
+.rl { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--sub); margin: 2px 0; }
+.rv-sum { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; } .rv-sum b { font-size: 34px; font-weight: 800; } .rv-sum small { color: var(--sub); }
+.rv { padding: 12px 14px; border-radius: 16px; margin-bottom: 10px; } .rv p { margin: 6px 0 4px; white-space: pre-wrap; overflow-wrap: anywhere; } .rv small { color: var(--sub); }
+.rv-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rv-reply { margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(127, 127, 127, .12); } .rv-reply small { color: var(--accent); font-weight: 700; }
+
+.ak-banner, .ak-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(150deg, #0d0b1e, #2b1150); border: 1px solid rgba(255, 255, 255, .14); }
+.ak-banner { display: flex; align-items: center; gap: 16px; padding: 20px 22px; border-radius: 24px; margin: 0 0 22px; text-decoration: none; transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.ak-banner:hover { transform: translateY(-3px) scale(1.008); }
+.ak-g1, .ak-g2 { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+.ak-g1 { width: 240px; height: 240px; left: -80px; top: -110px; background: rgba(53, 230, 240, .45); }
+.ak-g2 { width: 280px; height: 280px; right: -90px; bottom: -150px; background: rgba(255, 77, 141, .5); }
+.ak-t { position: relative; flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ak-t small { font-size: 12px; font-weight: 700; letter-spacing: .8px; opacity: .85; } .ak-t b { font-size: 24px; line-height: 1.15; } .ak-t span { opacity: .9; }
+.ak-r { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.ak-b { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 10px; background: #ffd84d; color: #000; white-space: nowrap; }
+.ak-b.done { background: rgba(255, 255, 255, .88); }
+.ak-go { font-weight: 700; white-space: nowrap; } .ak-banner .ak-go { background: #fff; color: #0d0b1e; padding: 8px 16px; border-radius: 14px; }
+.chart .ak-go { margin-left: auto; color: var(--accent); } a.chart { text-decoration: none; color: inherit; }
+.ak-hero { border-radius: 28px; padding: 44px 30px 36px; margin-bottom: 18px; text-align: center; }
+.ak-hero > * { position: relative; } .ak-hero .ak-g1, .ak-hero .ak-g2 { position: absolute; }
+.ak-hero small { font-weight: 700; letter-spacing: 1px; opacity: .85; } .ak-hero h1 { font-size: clamp(30px, 6vw, 48px); margin: 8px 0 10px; } .ak-hero p { max-width: 640px; margin: 0 auto; opacity: .92; font-size: 17px; }
+.ak-state { padding: 16px 20px; border-radius: 20px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } .ak-state .muted { flex-basis: 100%; }
+.ak-h { margin: 26px 4px 12px; }
+.ak-steps { display: grid; gap: 10px; }
+.ak-step { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; }
+.ak-step b { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #35e6f0, #ff4d8d); }
+@media (max-width: 640px) { .ak-banner { flex-direction: column; align-items: flex-start; } .ak-r { flex-direction: row; align-items: center; width: 100%; justify-content: space-between; } .ak-t b { font-size: 21px; } }

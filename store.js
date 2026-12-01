@@ -33,7 +33,7 @@
   function drawToday() {
     const el = $('#today'); if (!el) return;
     if (!D || q || kind !== 'all') { el.innerHTML = ''; return; }
-    const st = D.stories || [];
+    const st = (D.stories || []).filter((s) => s.style !== 'aktion');          // die Video-Aktion steht als Banner ganz oben (aktion.js)
     const top = D.apps.filter((a) => a.status !== 'announced' && (has(a, 'android') || has(a, 'pc'))).sort((x, y) => (y.downloads || 0) - (x.downloads || 0)).slice(0, 5);
     const prem = D.apps.filter(paid);
     const day = new Date().toLocaleDateString(ZC.L() === 'de' ? 'de-DE' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -79,7 +79,7 @@
     $('#featured').innerHTML = f ? `<div class="glass featured in" data-open="${esc(f.id)}" style="--fa:${/^#[0-9a-fA-F]{6}$/.test(f.accent || '') ? f.accent + '66' : '#8b6cff55'}">
       ${ZC.icon(f, 'xl')}<div><span class="chip">${T('EMPFOHLEN', 'FEATURED')}</span><h2>${esc(f.name)}</h2><p>${esc(f.featured_text || f.subtitle || '')}</p></div></div>` : '';
     $('#list').innerHTML = l.length ? l.map((a, i) => `<div class="glass card in" style="animation-delay:${Math.min(i, 12) * 0.03}s" data-open="${esc(a.id)}">
-        ${ZC.icon(a)}<div class="t"><b>${esc(a.name)}</b><small>${esc(a.subtitle || a.category || '')}</small><span class="plat">${badges(a)}</span></div></div>`).join('')
+        ${ZC.icon(a)}<div class="t"><b>${esc(a.name)}</b><small>${esc(a.subtitle || a.category || '')}</small>${window.ZA ? ZA.line(a.id) : ''}<span class="plat">${badges(a)}</span></div></div>`).join('')
       : `<div class="empty">${maintOn() ? T('Während der Wartung sind die Apps kurz nicht zu sehen — gleich geht es weiter.', 'During maintenance the apps are hidden for a moment — back soon.') : T('Nichts gefunden.', 'Nothing found.')}</div>`;
   }
 
@@ -101,7 +101,7 @@
         ${v.sha256 ? `<code class="sha">SHA-256: ${esc(v.sha256)}</code>` : ''}` : '';
     $('#dlg').innerHTML = `<div class="dlg" data-close="1"><div class="glass box">
       <button class="x" data-close="1" aria-label="close">✕</button>
-      <div class="det-head">${ZC.icon(a, 'xl')}<div><h2>${esc(a.name)}</h2><p>${esc(a.subtitle || '')}</p><span class="plat">${esc(a.category || '')} · ${badges(a)}</span></div></div>
+      <div class="det-head">${ZC.icon(a, 'xl')}<div><h2>${esc(a.name)}</h2><p>${esc(a.subtitle || '')}</p>${window.ZA ? ZA.line(a.id) : ''}<span class="plat">${esc(a.category || '')} · ${badges(a)}</span></div></div>
       ${paid(a) && !soon(a) ? `<div class="choose"><b>💎 ${euro(a.price_cents)}${a.plus_discount !== false ? ' · ' + T('mit Zunora Plus günstiger', 'cheaper with Zunora Plus') : ''}</b><div class="muted">${T('Einmal kaufen — alle Updates inklusive. Kaufen geht in der App „Zunora App Store“ (Android und Windows) mit deiner Zunora ID.', 'Buy once — all updates included. Buy in the Zunora App Store app (Android and Windows) with your Zunora ID.')}</div><a class="btn big" href="store.html#app=store" data-open="store">${T('Zunora App Store laden', 'Get the Zunora App Store')}</a></div>`
         : soon(a) ? `<div class="choose"><b>🕒 ${T('Demnächst', 'Coming soon')}</b><div class="muted">${esc(a.release_text || T('Kommt bald in den Zunora App Store.', 'Coming soon to the Zunora App Store.'))}</div></div>`
         : avail.length ? `<div class="choose"><b>${T('Für welches Gerät möchtest du es laden?', 'Which device do you want it for?')}</b><div class="row">${opts}</div>${dl}</div>`
@@ -111,8 +111,11 @@
       ${a.trailer_path ? `<video class="trailer" controls preload="none" playsinline poster="${esc(ZC.media(a.trailer_path.replace(/\.[a-z0-9]+$/i, '.jpg')))}" src="${esc(ZC.media(a.trailer_path))}"></video>` : ''}
       <h3>${T('Beschreibung', 'Description')}</h3><div class="desc">${esc(a.description || '')}</div>
       ${v && v.notes ? `<h3>${T('Neu in Version', 'New in version')} ${esc(v.version)}</h3><div class="desc">${esc(v.notes)}</div>` : ''}
+      <div id="rvBox"></div>
     </div></div>`;
     document.body.style.overflow = 'hidden';
+    // Sterne und die neuesten Rezensionen (nur lesen — bewertet wird in der Store-App)
+    if (window.ZA && ZA.rating(a.id)) ZA.reviews(a.id).then((h) => { const bx = document.getElementById('rvBox'); if (bx && open && open.id === a.id) bx.innerHTML = h; });
     const b = document.getElementById('dlBtn'); if (b) b.addEventListener('click', () => { ZC.counted(a.id); toast(T('Download startet …', 'Download starting …')); });
     if (location.hash !== '#app=' + a.id) history.replaceState(null, '', '#app=' + encodeURIComponent(a.id));
   }
@@ -138,6 +141,7 @@
   ZC.load().then((d) => {
     D = d;
     drawList();
+    if (window.ZA) ZA.onReady(() => drawList());          // Sterne nachtragen, sobald sie da sind
     const m = /#app=([\w-]+)/.exec(location.hash); if (m) detail(decodeURIComponent(m[1]));
   }).catch(() => { $('#list').innerHTML = `<div class="empty">${T('Der Store ist gerade nicht erreichbar. Bitte später noch einmal.', 'The store is not reachable right now. Please try again later.')}</div>`; });
 })();
