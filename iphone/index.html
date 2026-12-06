@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; connect-src 'self' https://gbthapdqdzkulqaduzgv.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#07060d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zunora Store">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Zunora Store</title>
+<meta name="description" content="Der Zunora Store für iPhone und iPad.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="kopf">
+  <div class="datum" id="datum"></div>
+  <div class="zeile">
+    <h1 data-t="heute">Heute</h1>
+    <img class="logo" src="icon-180.png" alt="" width="40" height="40">
+  </div>
+</header>
+
+<main id="seiten">
+  <!-- Heute -->
+  <section class="seite an" id="s-heute">
+    <article class="karte wartung" id="wartung" hidden>
+      <div class="glanz"></div>
+      <small class="kicker" data-t="wartungKicker">WARTUNG</small>
+      <h2 data-t="wartungTitel">Der Zunora Store ist in Wartung</h2>
+      <p data-t="wartungText">Wir bauen gerade um, damit alles noch besser wird. Schau bald wieder vorbei – wir sagen in den Zunora News Bescheid, sobald es weitergeht.</p>
+    </article>
+
+    <article class="karte gross" id="ankuendigung">
+      <div class="glanz"></div>
+      <small class="kicker" data-t="bald">BALD AUF DEM IPHONE</small>
+      <h2 data-t="msgTitel">Der Zunora Messenger kommt aufs iPhone</h2>
+      <p data-t="msgText">Chats und Gruppen Ende-zu-Ende verschlüsselt, Status, Umfragen, Sprach- und Videoanrufe – bald direkt hier im Zunora Store für dein iPhone.</p>
+      <div class="app-zeile">
+        <img class="symbol" id="msgSymbol" src="icon-180.png" alt="" width="64" height="64">
+        <div class="app-text"><b>Zunora Messenger</b><span data-t="msgSub">Chats, Status und Anrufe</span></div>
+        <span class="knopf aus" data-t="demnaechst">Demnächst</span>
+      </div>
+    </article>
+
+    <article class="karte tipp" id="installieren" hidden>
+      <h3 data-t="instTitel">Zunora Store auf den Home-Bildschirm</h3>
+      <ol>
+        <li><span data-t="inst1">Tippe unten in Safari auf</span> <svg class="teilen" viewBox="0 0 24 24" aria-label="Teilen"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <li data-t="inst2">Wähle „Zum Home-Bildschirm“.</li>
+        <li data-t="inst3">Tippe auf „Hinzufügen“ – fertig. Der Store öffnet sich dann wie eine eigene App.</li>
+      </ol>
+    </article>
+  </section>
+
+  <!-- Apps -->
+  <section class="seite" id="s-apps">
+    <div class="leer">
+      <img src="icon-180.png" alt="" width="72" height="72">
+      <h2 data-t="leerTitel">Noch keine Apps für das iPhone</h2>
+      <p data-t="leerText">Als Erstes kommt der Zunora Messenger. Weitere Apps und Spiele folgen.</p>
+    </div>
+  </section>
+
+  <!-- Spiele -->
+  <section class="seite" id="s-spiele">
+    <div class="leer">
+      <img src="icon-180.png" alt="" width="72" height="72">
+      <h2 data-t="spieleTitel">Spiele kommen später</h2>
+      <p data-t="spieleText">Die Zunora-Spiele gibt es bald auch für das iPhone. Bis dahin findest du sie im Zunora Store für Android.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="leiste" aria-label="Bereiche">
+  <button class="an" data-s="heute"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-t="heute">Heute</span></button>
+  <button data-s="apps"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></g></svg><span data-t="apps">Apps</span></button>
+  <button data-s="spiele"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3"/></g><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg><span data-t="spiele">Spiele</span></button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* Zunora Store für iPhone – Web-App im Zunora-Look (Glas, Liquid, Aurora, Elastik). */
+:root {
+  --bg: #07060d; --text: #f4f2ff; --dim: rgba(244,242,255,.62);
+  --glas: rgba(255,255,255,.07); --rand: rgba(255,255,255,.14);
+  --akzent: #8b6cff; --akzent2: #4ea0ff;
+  --oben: env(safe-area-inset-top, 0px); --unten: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 16px/1.45 -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+  min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  padding: calc(var(--oben) + 12px) 18px calc(var(--unten) + 110px);
+  max-width: 720px; margin: 0 auto;
+}
+
+/* Aurora-Hintergrund */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(70px); opacity: .45; animation: schweben 18s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { background: #5b3df0; left: -25vmax; top: -30vmax; }
+.aurora i:nth-child(2) { background: #2a7bff; right: -30vmax; top: 10vmax; animation-delay: -6s; opacity: .32; }
+.aurora i:nth-child(3) { background: #c13dff; left: -10vmax; bottom: -40vmax; animation-delay: -12s; opacity: .28; }
+@keyframes schweben { to { transform: translate(6vmax, 4vmax) scale(1.12); } }
+
+/* Kopf */
+.kopf { padding: 6px 2px 14px; }
+.datum { color: var(--dim); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.zeile { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 2px 0 0; font-size: 34px; letter-spacing: -.02em; }
+.logo { width: 40px; height: 40px; border-radius: 11px; box-shadow: 0 4px 18px rgba(139,108,255,.45); }
+
+/* Seiten */
+.seite { display: none; }
+.seite.an { display: block; animation: rein .45s cubic-bezier(.2,.9,.25,1.15); }
+@keyframes rein { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+
+/* Glas-Karten */
+.karte {
+  position: relative; overflow: hidden; margin: 0 0 18px; padding: 22px 20px;
+  border-radius: 26px; background: var(--glas); border: 1px solid var(--rand);
+  -webkit-backdrop-filter: blur(24px) saturate(170%); backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform .35s cubic-bezier(.2,.9,.25,1.4);
+}
+.karte:active { transform: scale(.975); }
+.glanz { position: absolute; inset: -40% -20% auto; height: 120%; background: radial-gradient(60% 50% at 30% 30%, rgba(255,255,255,.16), transparent 70%); pointer-events: none; animation: glanz 9s ease-in-out infinite alternate; }
+@keyframes glanz { to { transform: translateX(25%); } }
+.kicker { display: block; color: var(--akzent2); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+.karte h2 { margin: 6px 0 8px; font-size: 26px; line-height: 1.15; letter-spacing: -.015em; }
+.karte h3 { margin: 0 0 10px; font-size: 18px; }
+.karte p { margin: 0; color: var(--dim); }
+.gross { background: linear-gradient(160deg, rgba(139,108,255,.32), rgba(78,160,255,.14) 55%, rgba(255,255,255,.05)); }
+.wartung { background: linear-gradient(160deg, rgba(255,176,32,.26), rgba(255,106,61,.10) 60%, rgba(255,255,255,.05)); }
+.wartung .kicker { color: #ffc35a; }
+
+.app-zeile { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rand); }
+.symbol { width: 64px; height: 64px; border-radius: 16px; flex: none; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.app-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.app-text span { color: var(--dim); font-size: 14px; }
+.knopf { flex: none; padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; background: rgba(255,255,255,.14); }
+.knopf.aus { color: var(--dim); }
+
+.tipp ol { margin: 0; padding-left: 20px; color: var(--dim); }
+.tipp li { margin: 6px 0; }
+.teilen { width: 20px; height: 20px; vertical-align: -4px; color: var(--akzent2); }
+
+.leer { text-align: center; padding: 70px 16px; }
+.leer img { border-radius: 18px; opacity: .9; }
+.leer h2 { margin: 16px 0 6px; font-size: 22px; }
+.leer p { margin: 0; color: var(--dim); }
+
+/* Glas-Leiste unten (Kapsel) */
+.leiste {
+  position: fixed; left: 50%; bottom: calc(var(--unten) + 14px); transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 6px; border-radius: 999px; width: min(92vw, 380px);
+  background: rgba(30,26,46,.55); border: 1px solid var(--rand);
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: 0 12px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16);
+}
+.leiste button {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px;
+  border: 0; border-radius: 999px; background: none; color: var(--dim); font: 600 11px/1 inherit; cursor: pointer;
+  transition: background .3s, color .3s, transform .35s cubic-bezier(.2,.9,.25,1.5);
+}
+.leiste button svg { width: 24px; height: 24px; }
+.leiste button:active { transform: scale(.9); }
+.leiste button.an { color: #fff; background: rgba(139,108,255,.35); }
+
+@media (prefers-reduced-motion: reduce) { .aurora i, .glanz { animation: none; } .seite.an { animation: none; } }
