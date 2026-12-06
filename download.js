@@ -7,9 +7,25 @@
                  pc: { url: 'https://github.com/zunoraos/zunora-ai/releases/download/store-messenger-pc-v1.1.2-beta.6/messenger-pc-1.1.2-beta.6.zip', version: '1.1.2-beta.6' } },
   };
   const ua = navigator.userAgent || '';
-  const guess = /Android/i.test(ua) ? 'android' : /Windows/i.test(ua) ? 'windows' : (location.hash === '#windows' ? 'windows' : 'android');
-  let plat = location.hash === '#windows' ? 'windows' : location.hash === '#android' ? 'android' : guess;
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const guess = ios ? 'iphone' : /Android/i.test(ua) ? 'android' : /Windows/i.test(ua) ? 'windows' : (location.hash === '#windows' ? 'windows' : 'android');
+  let plat = ['#windows', '#android', '#iphone'].includes(location.hash) ? location.hash.slice(1) : guess;
   let live = null;
+  // Knopf-Texte merken (für den Wechsel zum iPhone und zurück)
+  const label = {};
+  document.querySelectorAll('[data-dl]').forEach((a) => { label[a.dataset.dl] = [...a.querySelectorAll('span')].map((s) => s.textContent); });
+  const setLabel = (a, de, en) => { const s = a.querySelectorAll('span'); if (s[0]) s[0].textContent = de; if (s[1]) s[1].textContent = en; };
+
+  function drawIphone() {
+    // iPhone: Zunora Store als Web-App (website/iphone), Messenger nur angekündigt
+    const st = document.querySelector('[data-dl="store"]');
+    if (st) { st.href = 'iphone/'; st.onclick = null; st.classList.remove('off'); st.removeAttribute('aria-disabled'); setLabel(st, 'Holen', 'Get'); }
+    const ms = document.querySelector('[data-dl="messenger"]');
+    if (ms) { ms.removeAttribute('href'); ms.onclick = (e) => e.preventDefault(); ms.classList.add('off'); ms.setAttribute('aria-disabled', 'true'); setLabel(ms, 'Demnächst', 'Coming soon'); }
+    const m1 = document.querySelector('[data-meta="store"]'); if (m1) m1.textContent = 'iPhone & iPad · Web-App';
+    const m2 = document.querySelector('[data-meta="messenger"]'); if (m2) m2.textContent = 'iPhone & iPad · ' + (ZC.L() === 'de' ? 'demnächst' : 'coming soon');
+    document.querySelectorAll('[data-sha]').forEach((s) => { s.textContent = ''; });
+  }
 
   function draw() {
     const p = plat === 'windows' ? 'pc' : 'android';
@@ -18,6 +34,8 @@
     const de = ZC.L() === 'de';
     const rec = document.getElementById('recText');
     rec.textContent = plat === guess ? (de ? '✓ Passend für dein Gerät' : '✓ Matches your device') : (de ? 'Für ein anderes Gerät' : 'For another device');
+    if (plat === 'iphone') { drawIphone(); return; }
+    document.querySelectorAll('[data-dl]').forEach((a) => { a.classList.remove('off'); a.removeAttribute('aria-disabled'); const t = label[a.dataset.dl]; if (t) setLabel(a, t[0], t[1]); });
     for (const id of ['store', 'messenger']) {
       const v = (live && ZC.latest(id, p)) || null;
       const fb = FALLBACK[id][p];
