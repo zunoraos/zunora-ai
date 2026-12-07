@@ -17,13 +17,13 @@
   const setLabel = (a, de, en) => { const s = a.querySelectorAll('span'); if (s[0]) s[0].textContent = de; if (s[1]) s[1].textContent = en; };
 
   function drawIphone() {
-    // iPhone: Zunora Store als Web-App (website/iphone), Messenger nur angekündigt
+    // iPhone: Zunora Store als Web-App (website/iphone), Messenger mit Einladungscode im Store
     const st = document.querySelector('[data-dl="store"]');
     if (st) { st.href = 'iphone/'; st.onclick = null; st.classList.remove('off'); st.removeAttribute('aria-disabled'); setLabel(st, 'Holen', 'Get'); }
     const ms = document.querySelector('[data-dl="messenger"]');
-    if (ms) { ms.removeAttribute('href'); ms.onclick = (e) => e.preventDefault(); ms.classList.add('off'); ms.setAttribute('aria-disabled', 'true'); setLabel(ms, 'Demnächst', 'Coming soon'); }
+    if (ms) { ms.href = 'iphone/'; ms.onclick = null; ms.classList.remove('off'); ms.removeAttribute('aria-disabled'); setLabel(ms, 'Im Store', 'In Store'); }
     const m1 = document.querySelector('[data-meta="store"]'); if (m1) m1.textContent = 'iPhone & iPad · Web-App';
-    const m2 = document.querySelector('[data-meta="messenger"]'); if (m2) m2.textContent = 'iPhone & iPad · ' + (ZC.L() === 'de' ? 'demnächst' : 'coming soon');
+    const m2 = document.querySelector('[data-meta="messenger"]'); if (m2) m2.textContent = 'iPhone & iPad · ' + (ZC.L() === 'de' ? 'mit Einladungscode' : 'with invite code');
     document.querySelectorAll('[data-sha]').forEach((s) => { s.textContent = ''; });
   }
 

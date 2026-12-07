@@ -31,23 +31,23 @@
 <main id="seiten">
   <!-- Heute -->
   <section class="seite an" id="s-heute">
+    <article class="karte gross" id="ankuendigung">
+      <div class="glanz"></div>
+      <small class="kicker" data-t="neuKicker">NEU · MIT EINLADUNGSCODE</small>
+      <h2 data-t="msgTitel">Der Zunora Messenger fürs iPhone</h2>
+      <p data-t="msgText">Chats und Gruppen Ende-zu-Ende verschlüsselt, Status, Umfragen, Sprach- und Videoanrufe. Gerade im Test – mit einem Einladungscode kannst du ihn schon jetzt holen.</p>
+      <div class="app-zeile">
+        <img class="symbol" id="msgSymbol" src="icon-180.png" alt="" width="64" height="64">
+        <div class="app-text"><b>Zunora Messenger</b><span data-t="msgSub">Chats, Status und Anrufe</span></div>
+        <button type="button" class="knopf holen" data-holen data-t="holen">Holen</button>
+      </div>
+    </article>
+
     <article class="karte wartung" id="wartung" hidden>
       <div class="glanz"></div>
       <small class="kicker" data-t="wartungKicker">WARTUNG</small>
       <h2 data-t="wartungTitel">Der Zunora Store ist in Wartung</h2>
       <p data-t="wartungText">Wir bauen gerade um, damit alles noch besser wird. Schau bald wieder vorbei – wir sagen in den Zunora News Bescheid, sobald es weitergeht.</p>
-    </article>
-
-    <article class="karte gross" id="ankuendigung">
-      <div class="glanz"></div>
-      <small class="kicker" data-t="bald">BALD AUF DEM IPHONE</small>
-      <h2 data-t="msgTitel">Der Zunora Messenger kommt aufs iPhone</h2>
-      <p data-t="msgText">Chats und Gruppen Ende-zu-Ende verschlüsselt, Status, Umfragen, Sprach- und Videoanrufe – bald direkt hier im Zunora Store für dein iPhone.</p>
-      <div class="app-zeile">
-        <img class="symbol" id="msgSymbol" src="icon-180.png" alt="" width="64" height="64">
-        <div class="app-text"><b>Zunora Messenger</b><span data-t="msgSub">Chats, Status und Anrufe</span></div>
-        <span class="knopf aus" data-t="demnaechst">Demnächst</span>
-      </div>
     </article>
 
     <article class="karte tipp" id="installieren" hidden>
@@ -62,11 +62,14 @@
 
   <!-- Apps -->
   <section class="seite" id="s-apps">
-    <div class="leer">
-      <img src="icon-180.png" alt="" width="72" height="72">
-      <h2 data-t="leerTitel">Noch keine Apps für das iPhone</h2>
-      <p data-t="leerText">Als Erstes kommt der Zunora Messenger. Weitere Apps und Spiele folgen.</p>
-    </div>
+    <article class="karte liste">
+      <div class="app-zeile erste">
+        <img class="symbol" id="msgSymbol2" src="icon-180.png" alt="" width="64" height="64">
+        <div class="app-text"><b>Zunora Messenger</b><span data-t="msgSub">Chats, Status und Anrufe</span><small class="marke" data-t="nurCode">Nur mit Einladungscode</small></div>
+        <button type="button" class="knopf holen" data-holen data-t="holen">Holen</button>
+      </div>
+    </article>
+    <p class="fuss" data-t="leerText">Weitere Apps und Spiele folgen.</p>
   </section>
 
   <!-- Spiele -->
@@ -84,6 +87,30 @@
   <button data-s="apps"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></g></svg><span data-t="apps">Apps</span></button>
   <button data-s="spiele"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8h10a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 13v-1a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3"/></g><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="17.5" cy="13.5" r="1" fill="currentColor"/></svg><span data-t="spiele">Spiele</span></button>
 </nav>
+
+<div class="blatt-bg" id="blatt" hidden>
+  <div class="blatt" role="dialog" aria-modal="true" aria-labelledby="blattTitel">
+    <button type="button" class="zu" id="blattZu" aria-label="Schließen"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <img class="symbol" id="msgSymbol3" src="icon-180.png" alt="" width="64" height="64">
+    <div id="blattCode">
+      <h2 id="blattTitel" data-t="codeTitel">Einladungscode</h2>
+      <p data-t="codeText">Der Zunora Messenger fürs iPhone ist gerade im Test. Mit einem Einladungscode vom Zunora-Team kannst du ihn schon jetzt holen.</p>
+      <input id="code" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="Einladungscode" aria-label="Einladungscode">
+      <button type="button" class="haupt" id="codeOk" data-t="freischalten">Freischalten</button>
+      <div class="meldung" id="codeMeldung" role="alert"></div>
+    </div>
+    <div id="blattFertig" hidden>
+      <h2 data-t="fertigTitel">Freigeschaltet</h2>
+      <p data-t="fertigText">So kommt der Messenger auf dein iPhone:</p>
+      <ol>
+        <li data-t="schritt1">Tippe unten auf „Messenger öffnen“. Er öffnet sich in Safari.</li>
+        <li><span data-t="schritt2">Tippe dort auf</span> <svg class="teilen" viewBox="0 0 24 24" aria-label="Teilen"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> <span data-t="schritt2b">und wähle „Zum Home-Bildschirm“.</span></li>
+        <li data-t="schritt3">Starte den Messenger vom Home-Bildschirm und melde dich mit deiner Zunora ID an. Fragt er noch einmal nach dem Code, gib ihn dort ein.</li>
+      </ol>
+      <a class="haupt" id="oeffnen" href="../app/" target="_blank" rel="noopener" data-t="oeffnen">Messenger öffnen</a>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>
