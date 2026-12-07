@@ -1,0 +1,115 @@
+/* Zunora-Webseite 3.0 (Developer 2.0 Teil D) — Apple-Ruhe + itch.io-Spieleregal, im Zunora-Look (Glas, Aurora, Federn).
+   Wird NACH style.css geladen: gilt auch für die älteren Seiten (Store, Download, Rechtliches). */
+:root {
+  --bg: #07060f; --panel: rgba(22, 22, 34, .62); --card: #14131f; --line: rgba(255, 255, 255, .1); --text: #f5f5f7; --sub: #a1a1b5;
+  --accent: #9b7bff; --accent2: #5aa9ff; --play: #34c759; --spring: cubic-bezier(.34, 1.56, .64, 1); --r: 22px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f5f5f7; --panel: rgba(255, 255, 255, .72); --card: #fff; --line: rgba(0, 0, 0, .08); --text: #1d1d1f; --sub: #6e6e73; --accent: #6a3df0; --accent2: #0071e3; }
+}
+body { background: radial-gradient(70vmax 40vmax at 50% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%), var(--bg); background-attachment: fixed; letter-spacing: -.01em; }
+.wrap.wide { max-width: 1180px; }
+
+/* ---------------------------------------------------------------- Leiste oben (wie apple.com: schmal, Glas) */
+nav.top { top: 0; margin: 0 -16px 26px; border-radius: 0 0 20px 20px; padding: 10px 18px; border-top: 0; gap: 2px; }
+nav.top a.l { font-size: 13.5px; color: var(--sub); }
+nav.top a.l.on, nav.top a.l:hover { color: var(--text); }
+nav.top .brand { font-size: 17px; letter-spacing: -.02em; }
+nav.top .zid-chip { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px; padding: 6px 12px 6px 6px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; margin-left: 4px; transition: scale .5s var(--spring); }
+nav.top .zid-chip:active { scale: .93; }
+nav.top .zid-chip i { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: inline-grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; }
+
+/* ---------------------------------------------------------------- große Abschnitte (Apple) */
+.z-hero { text-align: center; padding: 90px 10px 50px; }
+.z-hero .kick { color: var(--accent); font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.z-hero h1 { font-size: clamp(44px, 8.5vw, 96px); line-height: 1.02; letter-spacing: -.045em; margin: 10px 0 16px; font-weight: 800;
+  background: linear-gradient(120deg, var(--text) 30%, color-mix(in srgb, var(--accent) 80%, var(--text)) 70%, var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.z-hero p { font-size: clamp(18px, 2.4vw, 24px); color: var(--sub); max-width: 720px; margin: 0 auto 28px; line-height: 1.35; }
+.z-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.z-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+  color: #fff; background: var(--accent2); transition: scale .5s var(--spring), filter .2s, background .2s; }
+.z-btn:hover { filter: brightness(1.08); } .z-btn:active { scale: .94; }
+.z-btn.ghost { background: transparent; color: var(--accent2); box-shadow: inset 0 0 0 1.5px var(--accent2); }
+.z-btn.play { background: var(--play); }
+.z-btn.small { min-height: 34px; padding: 0 15px; font-size: 14px; }
+.z-btn[disabled], .z-btn.off { opacity: .45; pointer-events: none; }
+.z-link { color: var(--accent2); text-decoration: none; font-weight: 500; } .z-link:hover { text-decoration: underline; }
+.z-sec { padding: 70px 0 10px; }
+.z-sec > h2 { font-size: clamp(32px, 5vw, 56px); letter-spacing: -.035em; line-height: 1.05; margin: 0 0 10px; text-align: center; }
+.z-sec > .sub { color: var(--sub); font-size: clamp(17px, 2vw, 21px); text-align: center; max-width: 680px; margin: 0 auto 30px; line-height: 1.4; }
+.z-sec.left > h2, .z-sec.left > .sub { text-align: left; margin-left: 0; }
+
+/* große Kacheln (Apple-„Tiles") */
+.z-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.z-tile { position: relative; overflow: hidden; border-radius: 28px; padding: 40px 32px; min-height: 380px; background: var(--card); border: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.z-tile h3 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; margin: 6px 0 8px; line-height: 1.08; }
+.z-tile p { color: var(--sub); font-size: 18px; margin: 0 0 18px; max-width: 420px; line-height: 1.35; }
+.z-tile .kick { font-size: 14px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+.z-tile .art { margin-top: auto; font-size: 92px; line-height: 1; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35)); }
+.z-tile.dark { background: linear-gradient(160deg, #1b1236, #0b0a18); color: #fff; } .z-tile.dark p { color: #c7c3e6; }
+.z-tile.games { background: radial-gradient(120% 80% at 50% 110%, #2b8a3e55, transparent 60%), linear-gradient(160deg, #10241a, #08110c); color: #fff; } .z-tile.games p { color: #bfe3c9; }
+.z-tile.dev { background: radial-gradient(120% 80% at 50% 110%, #5aa9ff44, transparent 60%), linear-gradient(160deg, #0f1a2e, #070b14); color: #fff; } .z-tile.dev p { color: #b8cbe8; }
+
+/* ---------------------------------------------------------------- Spiele-Regal (itch.io) */
+.z-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
+.z-chip { border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; transition: scale .5s var(--spring), background .2s; }
+.z-chip.on { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; } .z-chip:active { scale: .93; }
+.z-search { flex: 1 1 220px; min-width: 180px; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 999px; padding: 9px 16px; font: inherit; font-size: 15px; outline: none; }
+.z-search:focus { border-color: var(--accent2); }
+.z-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px 16px; }
+.z-game { text-decoration: none; color: var(--text); display: block; cursor: pointer; transition: translate .5s var(--spring); }
+.z-game:hover { translate: 0 -4px; } .z-game:active { scale: .97; }
+.z-cover { position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; }
+.z-cover img.shot { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .6s ease; }
+.z-game:hover .z-cover img.shot { scale: 1.05; }
+.z-cover .icon { width: 72px; height: 72px; border-radius: 18px; font-size: 32px; display: grid; place-items: center; color: #fff; font-weight: 800; }
+.z-cover .tag { position: absolute; left: 8px; top: 8px; background: rgba(0, 0, 0, .62); color: #fff; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(8px); }
+.z-cover .tag.web { background: var(--play); }
+.z-game .t { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+.z-game .t img.icon, .z-game .t div.icon { width: 34px; height: 34px; border-radius: 9px; flex: none; font-size: 15px; display: grid; place-items: center; color: #fff; font-weight: 800; }
+.z-game b { display: block; font-size: 15.5px; line-height: 1.25; }
+.z-game small { color: var(--sub); font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.z-empty { text-align: center; color: var(--sub); padding: 50px 10px; }
+
+/* Detailseite eines Spiels */
+.z-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 26px; align-items: start; }
+@media (max-width: 860px) { .z-detail { grid-template-columns: 1fr; } }
+.z-stage { border-radius: 22px; overflow: hidden; background: var(--card); border: 1px solid var(--line); aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.z-stage img { width: 100%; height: 100%; object-fit: cover; }
+.z-thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; }
+.z-thumbs img { height: 76px; border-radius: 10px; cursor: pointer; opacity: .7; border: 2px solid transparent; } .z-thumbs img.on { opacity: 1; border-color: var(--accent2); }
+.z-side { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; backdrop-filter: blur(20px); position: sticky; top: 76px; }
+.z-side h1 { font-size: 30px; letter-spacing: -.03em; margin: 8px 0 4px; line-height: 1.1; }
+.z-side .by { color: var(--sub); font-size: 14px; margin-bottom: 14px; }
+.z-side .z-btn { width: 100%; margin: 6px 0; }
+.z-facts { margin-top: 14px; font-size: 14px; } .z-facts div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.z-facts span { color: var(--sub); }
+.z-desc { white-space: pre-wrap; color: var(--text); opacity: .9; font-size: 16px; line-height: 1.55; }
+.z-back { display: inline-block; margin: 26px 0 14px; color: var(--accent2); text-decoration: none; cursor: pointer; }
+
+/* ---------------------------------------------------------------- Entwickler */
+.z-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; counter-reset: st; }
+.z-step { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; position: relative; }
+.z-step::before { counter-increment: st; content: counter(st); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 12px; }
+.z-step h3 { margin: 0 0 6px; font-size: 19px; } .z-step p { margin: 0; color: var(--sub); font-size: 15px; line-height: 1.45; }
+.z-list { display: grid; gap: 10px; } .z-list li { color: var(--text); opacity: .92; }
+.z-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+.z-soon { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; color: #fff; background: #ff9f0a; border-radius: 999px; padding: 3px 9px; vertical-align: middle; margin-left: 6px; }
+.z-code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13.5px; background: rgba(127, 127, 160, .12); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; overflow-x: auto; white-space: pre; }
+
+/* ---------------------------------------------------------------- Anmelden (Zunora ID) */
+.z-modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(0, 0, 0, .5); backdrop-filter: blur(10px); padding: 16px; animation: zf .25s ease; }
+.z-modal .box { width: min(420px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); animation: zin .55s var(--spring) both; }
+.z-modal h2 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.02em; } .z-modal p { color: var(--sub); margin: 0 0 14px; font-size: 14.5px; }
+.z-modal input { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 14px; padding: 12px 14px; font: inherit; font-size: 16px; margin: 5px 0; outline: none; }
+.z-modal input:focus { border-color: var(--accent2); }
+.z-modal .err { color: #ff6961; min-height: 20px; font-size: 14px; margin: 6px 0; }
+.z-modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+@keyframes zf { from { opacity: 0; } }
+.z-toast { position: fixed; left: 50%; bottom: 90px; translate: -50% 0; background: var(--text); color: var(--bg); padding: 11px 18px; border-radius: 999px; font-size: 14.5px; z-index: 60; animation: zin .5s var(--spring) both; max-width: 90vw; }
+
+footer.z-foot { margin-top: 80px; padding-top: 22px; border-top: 1px solid var(--line); text-align: left; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; color: var(--sub); font-size: 13px; }
+footer.z-foot a { color: var(--sub); text-decoration: none; margin: 0; } footer.z-foot a:hover { color: var(--text); }
+footer.z-foot .c { margin-left: auto; }
+@media (max-width: 640px) { .z-hero { padding: 54px 4px 30px; } .z-tile { min-height: 320px; padding: 32px 22px; } footer.z-foot .c { margin-left: 0; } }

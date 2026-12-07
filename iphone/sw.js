@@ -1,6 +1,6 @@
 // Zunora Store (iPhone): Grundgerüst offline verfügbar halten. Server-Daten werden nie zwischengespeichert.
-const CACHE = 'zstore-ios-2';
-const DATEIEN = ['index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'zstore-ios-3';
+const DATEIEN = ['index.html', 'app.css', 'app.js', 'mehr.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(DATEIEN)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
   // nur die eigenen alten Speicher löschen (der Messenger unter ../app/ hat eigene Speicher auf derselben Adresse)

@@ -8,16 +8,11 @@
 <title>Zunora App Store</title>
 <meta name="description" content="The Zunora App Store on the web — all Zunora apps and games for Android and Windows.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="z2.css">
 </head>
 <body>
 <div class="wrap wide">
-  <nav class="top">
-    <a class="brand" href="index.html"><i></i>Zunora</a>
-    <a class="l" href="index.html">Start</a>
-    <a class="l on" href="store.html">Store</a>
-    <a class="l" href="download.html">Download</a>
-    <button class="lang">Deutsch</button>
-  </nav>
+  <nav class="top"><a class="brand" href="index.html"><i></i>Zunora</a><a class="l" href="spiele.html"><span lang="de">Spiele</span><span lang="en">Games</span></a><a class="l on" href="store.html">Apps</a><a class="l" href="konto.html"><span lang="de">Zunora ID & Plus</span><span lang="en">Zunora ID & Plus</span></a><a class="l" href="entwickler.html"><span lang="de">Entwickler</span><span lang="en">Developers</span></a><a class="l" href="download.html">Download</a><button class="lang">Deutsch</button></nav>
 
   <div class="store-bar">
     <input id="q" type="search" autocomplete="off" placeholder="Search apps and games …" aria-label="Search">
@@ -32,7 +27,6 @@
     <button class="pill" data-plat="android">🤖 Android</button>
     <button class="pill" data-plat="pc">🪟 Windows</button>
   </div>
-
 
   <div data-ak="banner"></div>
   <div id="maint"></div>
@@ -54,6 +48,7 @@
 </div>
 <div id="dlg"></div>
 <script src="site.js"></script>
+<script src="zweb.js"></script>
 <script src="catalog.js"></script>
 <script src="aktion.js"></script>
 <script src="store.js"></script>

@@ -125,3 +125,8 @@ body.blatt-offen { overflow: hidden; }
 @keyframes hoch { from { transform: translateY(60%); opacity: 0; } }
 @keyframes blenden { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .blatt, .blatt-bg { animation: none; } }
+
+/* Developer 2.0 Teil D: Spiele + Entwickler-Apps */
+a.knopf { color: #fff; text-decoration: none; text-align: center; }
+.leer-symbol { display: grid; place-items: center; font-weight: 800; font-size: 26px; color: #fff; background: linear-gradient(135deg, var(--akzent), var(--akzent2)); }
+#s-apps .karte.liste + .karte.liste { margin-top: 14px; }

@@ -18,15 +18,18 @@
   };
   const set = (x) => { l = x; document.documentElement.dataset.l = x; document.documentElement.lang = x; try { localStorage.setItem('z-web-lang', x); } catch (e) { }
     document.querySelectorAll('button.lang').forEach((b) => { b.innerHTML = x === 'de' ? '<span class="lf">English</span><span class="ls">EN</span>' : '<span class="lf">Deutsch</span><span class="ls">DE</span>'; b.title = x === 'de' ? 'English' : 'Deutsch'; }); toc(); };
-  // Handy: Leiste unten wie in einer App (Start, Store, Download) — die Links oben werden dann ausgeblendet (style.css)
+  // Handy: Leiste unten wie in einer App (Spiele, Apps, Zunora ID, Entwickler, Download) — die Links oben werden dann ausgeblendet (style.css)
   const ICONS = { 'index.html': '<path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/>',
     'store.html': '<path d="M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
-    'download.html': '<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/>' };
+    'download.html': '<path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M5 19.5h14"/>',
+    'spiele.html': '<rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="15.5" cy="11.5" r=".9" fill="currentColor"/><circle cx="17.5" cy="13.5" r=".9" fill="currentColor"/>',
+    'konto.html': '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/>',
+    'entwickler.html': '<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>' };
   const nav = document.querySelector('nav.top');
   if (nav && !document.querySelector('nav.tabbar')) {
     const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Navigation');
     bar.innerHTML = [...nav.querySelectorAll('a.l')].map((a) => { const h = a.getAttribute('href');
-      return `<a href="${h}" class="${a.classList.contains('on') ? 'on' : ''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h] || ''}</svg><span>${a.textContent}</span></a>`; }).join('');
+      return `<a href="${h}" class="${a.classList.contains('on') ? 'on' : ''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h] || ''}</svg><span>${h === 'konto.html' ? 'Zunora ID' : a.innerHTML}</span></a>`; }).join('');
     document.body.appendChild(bar);
   }
   set(l);
