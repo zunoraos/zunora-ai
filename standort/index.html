@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de" data-l="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://jbezcrnsfvqcjdnldoqj.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Zunora Find · Geteilter Standort</title>
+<meta name="description" content="Jemand teilt für kurze Zeit seinen Standort mit dir.">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../z2.css">
+<style>
+  .map { position: relative; height: 340px; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: #dfe6ee; margin-top: 14px; }
+  .map .tiles { position: absolute; left: 50%; top: 50%; }
+  .map img { position: absolute; width: 256px; height: 256px; user-select: none; -webkit-user-drag: none; }
+  .map .me { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #2f86e6; border: 4px solid #fff; box-shadow: 0 0 0 14px rgba(47, 134, 230, .22), 0 4px 12px rgba(0, 0, 0, .3); }
+  .map .credit { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: #333; background: rgba(255, 255, 255, .75); padding: 2px 6px; border-radius: 8px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; color: var(--sub); }
+  .live i { width: 10px; height: 10px; border-radius: 50%; background: #2fbf71; animation: puls 1.6s infinite; }
+  @keyframes puls { 0% { box-shadow: 0 0 0 0 rgba(47, 191, 113, .6); } 100% { box-shadow: 0 0 0 12px rgba(47, 191, 113, 0); } }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .who { color: var(--sub); font-size: 14px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a class="brand" href="../index.html"><i></i>Zunora</a><a class="l" href="../store.html">Apps</a><a class="l" href="../download.html">Download</a><button class="lang">English</button></nav>
+
+  <section class="glass hero in" id="sLoading">
+    <p lang="de">Standort wird geladen …</p><p lang="en">Loading location …</p>
+  </section>
+
+  <section class="glass hero in hidden" id="sEnded">
+    <h1 lang="de">Das Teilen ist beendet</h1><h1 lang="en">Sharing has ended</h1>
+    <p lang="de">Der Standort wird nicht mehr geteilt – entweder ist die Zeit abgelaufen oder das Teilen wurde beendet.</p>
+    <p lang="en">The location is no longer shared – either the time ran out or sharing was stopped.</p>
+  </section>
+
+  <section class="glass hero in hidden" id="sLive" style="padding-bottom:22px">
+    <h1 id="sName"></h1>
+    <p class="live"><i></i><span id="sState"></span></p>
+    <div class="map" id="sMap"><div class="tiles" id="sTiles"></div><div class="me"></div><div class="credit">© OpenStreetMap</div></div>
+    <p class="who" id="sAge" style="margin-top:10px"></p>
+    <div class="row">
+      <a class="btn" id="sOpen" target="_blank" rel="noopener noreferrer"><span lang="de">In Karten öffnen</span><span lang="en">Open in maps</span></a>
+      <a class="btn ghost" id="sGeo"><span lang="de">Mit App öffnen</span><span lang="en">Open with app</span></a>
+    </div>
+  </section>
+
+  <section class="glass in" style="margin-top:14px">
+    <p class="who" lang="de">Ende-zu-Ende verschlüsselt: Den Schlüssel gibt es nur in diesem Link (hinter „#“). Die Seite aktualisiert sich von selbst, solange geteilt wird.</p>
+    <p class="who" lang="en">End-to-end encrypted: the key only exists in this link (after “#”). The page updates itself while the location is being shared.</p>
+    <p><a class="btn ghost" href="../store.html"><span lang="de">Zunora Find holen</span><span lang="en">Get Zunora Find</span></a></p>
+  </section>
+
+  <footer>
+    <a href="../datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a>
+    <a href="../impressum.html"><span lang="de">Impressum</span><span lang="en">Imprint</span></a>
+    <div style="margin-top:8px">© Zunora</div>
+  </footer>
+</div>
+<script src="../site.js"></script>
+<script src="../zlink.js"></script>
+<script src="standort.js"></script>
+</body>
+</html>
