@@ -1,0 +1,139 @@
+/* Zunora Web-Store 3.0 (08.12.2026): Seitenleiste links, Inhalt rechts — hell und ruhig wie die Webseite 4.0. Nur store.html. */
+.wrap.s3wrap { max-width: 1320px; }
+.s3 { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 34px; align-items: start; margin-top: 8px; }
+
+/* ------------------------------------------------------------------ Seitenleiste */
+.s3side { position: sticky; top: 56px; max-height: calc(100vh - 68px); overflow: auto; padding: 14px 10px 18px; border-radius: 22px;
+  background: #f5f5f7; scrollbar-width: thin; }
+.s3brand { display: flex; align-items: center; gap: 9px; padding: 4px 8px 12px; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; text-decoration: none; }
+.s3brand i { width: 28px; height: 28px; border-radius: 8px; background: #fff url(zlogo.png) center / cover no-repeat; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .14), 0 1px 3px rgba(0, 0, 0, .08); }
+.s3search { display: flex; align-items: center; gap: 6px; margin: 0 2px 12px; padding: 0 10px; height: 34px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08); color: #86868b; }
+.s3search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font: inherit; font-size: 14px; color: #1d1d1f; padding: 0; }
+.s3search:focus-within { box-shadow: 0 0 0 3px #0071e333, inset 0 0 0 1px #0071e3; }
+.s3side nav { display: flex; flex-direction: column; gap: 1px; }
+.s3side nav a { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; color: #1d1d1f; text-decoration: none; font-size: 15px; transition: background .2s; }
+.s3side nav a:hover { background: rgba(0, 0, 0, .05); }
+.s3side nav a.on { background: #fff; font-weight: 600; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+.s3side nav a .si { width: 20px; text-align: center; font-size: 14px; color: #7a4cf0; }
+.s3lbl { margin: 16px 10px 5px; font-size: 12px; font-weight: 600; color: #86868b; text-transform: uppercase; letter-spacing: .04em; }
+#s3cats a { font-size: 14px; padding: 6px 10px; }
+.s3plat { display: flex; gap: 4px; padding: 0 6px; flex-wrap: wrap; }
+.s3plat button { border: 0; background: rgba(0, 0, 0, .05); color: #1d1d1f; font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.s3plat button.on { background: #1d1d1f; color: #fff; }
+.s3app { display: block; margin: 18px 4px 0; padding: 12px 14px; border-radius: 14px; background: linear-gradient(135deg, #8b5cf6, #3b82f6); color: #fff !important; text-decoration: none; }
+.s3app b { display: block; font-size: 14px; } .s3app small { font-size: 12px; opacity: .85; }
+
+/* ------------------------------------------------------------------ Inhalt */
+.s3main { min-width: 0; padding-bottom: 20px; }
+.s3main.in > * { animation: s3up .55s cubic-bezier(.2, .8, .2, 1) both; }
+.s3main.in > *:nth-child(2) { animation-delay: .04s; } .s3main.in > *:nth-child(3) { animation-delay: .08s; } .s3main.in > *:nth-child(n+4) { animation-delay: .12s; }
+@keyframes s3up { from { opacity: 0; transform: translateY(14px); } }
+.s3head { padding: 22px 0 14px; }
+.s3head small { display: block; font-size: 13px; font-weight: 600; color: #86868b; text-transform: uppercase; letter-spacing: .03em; }
+.s3head h1 { margin: 2px 0 0; font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.03em; color: #1d1d1f; }
+.s3shelf { margin-top: 34px; }
+.s3h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(0, 0, 0, .1); margin-bottom: 4px; }
+.s3h h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; }
+.s3h a { font-size: 15px; color: #0066cc; text-decoration: none; white-space: nowrap; }
+.s3h a:hover { text-decoration: underline; }
+.s3empty { padding: 60px 10px; text-align: center; color: #86868b; }
+
+/* Liste in drei Spalten: Symbol · Name · Knopf */
+.s3grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; }
+.s3lock { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, .07); cursor: pointer; min-width: 0; }
+.s3lock:hover b { color: #0066cc; }
+.s3lock .nr { width: 18px; flex: none; font-size: 17px; font-weight: 700; color: #1d1d1f; text-align: center; }
+.s3lock .icon, .s3story .foot .icon, .s3spot .foot .icon { width: 54px; height: 54px; border-radius: 13px; flex: none; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 22px; object-fit: cover; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1); }
+.s3lock .t, .s3story .foot .t, .s3spot .foot .t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.s3lock .t b, .s3lock .t small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s3lock .t b { font-size: 15px; font-weight: 600; transition: color .2s; }
+.s3lock .t small { font-size: 13px; color: #86868b; }
+.s3get { flex: none; min-width: 64px; text-align: center; padding: 5px 14px; border-radius: 999px; background: rgba(0, 113, 227, .1); color: #0071e3; font-size: 14px; font-weight: 700; transition: background .2s, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.s3lock:hover .s3get, .foot:hover .s3get { background: rgba(0, 113, 227, .18); }
+.s3get:active { transform: scale(.92); }
+.s3get.soon { background: rgba(0, 0, 0, .06); color: #6e6e73; }
+
+/* Heute: große Karten, leicht 3D */
+.s3stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; perspective: 1200px; }
+.s3story, .s3spot { --rx: 0deg; --ry: 0deg; position: relative; overflow: hidden; border-radius: 22px; color: #fff; cursor: pointer; isolation: isolate;
+  background: linear-gradient(150deg, var(--c1, var(--c)), var(--c2, color-mix(in srgb, var(--c) 45%, #1b1450)));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06);
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .6s cubic-bezier(.2, .9, .25, 1.15), box-shadow .4s; }
+.s3story.s3tilt, .s3spot.s3tilt { transition: transform .12s linear, box-shadow .4s; box-shadow: 0 22px 50px rgba(0, 0, 0, .22), 0 4px 10px rgba(0, 0, 0, .08); }
+.s3story::after, .s3spot::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .28), transparent 55%); }
+.s3tilt::after { opacity: 1; }
+.s3story { min-height: 440px; display: flex; flex-direction: column; justify-content: flex-end; }
+.s3story .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.06); transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
+.s3story:hover .ph { transform: scale(1.12); }
+.s3story .em { position: absolute; top: 28%; left: 50%; transform: translate(-50%, -50%); font-size: 110px; z-index: -1; filter: drop-shadow(0 14px 24px rgba(0, 0, 0, .25)); transition: transform .8s cubic-bezier(.2, .9, .25, 1.2); }
+.s3story:hover .em { transform: translate(-50%, -54%) scale(1.06); }
+.s3story .bg, .s3spot .bg { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; overflow: hidden; }
+.s3story .bg .icon, .s3spot .bg .icon { width: 140px; height: 140px; border-radius: 32px; transform: scale(3.2); filter: blur(42px) saturate(1.3); opacity: .8; font-size: 0; }
+.s3story::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .55)); }
+.s3story .in { padding: 0 24px 18px; }
+.s3story .in small, .s3spot .in small { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .85; }
+.s3story .in b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.025em; margin: 4px 0 6px; text-shadow: 0 2px 14px rgba(0, 0, 0, .25); }
+.s3story .in span { font-size: 15px; opacity: .9; }
+.s3story .in .cd { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .3); font-variant-numeric: tabular-nums; font-weight: 700; }
+.s3story .foot, .s3spot .foot { display: flex; align-items: center; gap: 12px; margin: 0 14px 14px; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, .16); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
+.s3story .foot .icon, .s3spot .foot .icon { width: 44px; height: 44px; border-radius: 11px; font-size: 18px; }
+.s3story .foot b, .s3spot .foot b { font-size: 15px; } .s3story .foot small, .s3spot .foot small { font-size: 12px; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s3story .foot .s3get, .s3spot .foot .s3get { background: rgba(255, 255, 255, .92); color: #0071e3; }
+
+/* Spiele/Apps: Rampenlicht-Karten */
+.s3spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; perspective: 1200px; }
+.s3spot { min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; }
+.s3spot .in { padding: 20px 20px 0; }
+.s3spot .in b { display: block; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; margin-top: 4px; }
+.s3spots .s3spot:first-child:nth-last-child(n+2) { grid-column: span 2; }
+.s3spots .s3spot:first-child:nth-last-child(n+2) .in b { font-size: 30px; }
+.s3spots .s3spot:first-child:nth-last-child(3) { grid-row: span 2; min-height: 440px; }
+.s3spots .s3spot:first-child:nth-last-child(3) ~ .s3spot { min-height: 210px; }
+
+/* Kategorien als Kacheln */
+.s3cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin-top: 12px; }
+.s3cat { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; border-radius: 16px; background: #f5f5f7; color: #1d1d1f; text-decoration: none; transition: background .2s, transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.s3cat:hover { background: #ebebf0; transform: translateY(-2px); }
+.s3cat small { color: #86868b; }
+
+.s3web { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 18px 20px; border-radius: 18px; color: #fff !important; text-decoration: none; background: linear-gradient(120deg, #1b1450, #7a4cf0 60%, #3b82f6); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.s3web:hover { transform: translateY(-2px); }
+.s3web > span:first-child { font-size: 30px; } .s3web .t { flex: 1; display: flex; flex-direction: column; } .s3web .t small { opacity: .8; font-size: 13px; } .s3web .go { font-size: 26px; opacity: .7; }
+.s3maint { display: flex; gap: 14px; align-items: flex-start; margin-top: 18px; padding: 16px 18px; border-radius: 18px; background: #fff7e6; }
+.s3maint .em { font-size: 26px; } .s3maint p { margin: 2px 0; }
+
+/* App-Fenster: Kopf in der Farbe der App, Fakten-Leiste, Datenschutz */
+.s3det { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, #fff), #fff 220px) !important; }
+.s3facts { display: flex; margin: 16px 0 6px; padding: 10px 0; border-top: 1px solid rgba(0, 0, 0, .08); border-bottom: 1px solid rgba(0, 0, 0, .08); overflow-x: auto; }
+.s3facts > div { flex: 1; min-width: 96px; text-align: center; padding: 0 10px; border-left: 1px solid rgba(0, 0, 0, .08); }
+.s3facts > div:first-child { border-left: 0; }
+.s3facts small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; color: #86868b; letter-spacing: .03em; }
+.s3facts b { font-size: 15px; }
+.s3priv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.s3priv > div { padding: 14px; border-radius: 14px; background: #f5f5f7; text-align: center; }
+.s3priv span { font-size: 24px; display: block; } .s3priv b { display: block; font-size: 14px; margin: 4px 0 2px; } .s3priv small { font-size: 12px; color: #6e6e73; }
+
+/* ------------------------------------------------------------------ schmalere Fenster */
+@media (max-width: 1100px) { .s3grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 833px) {
+  .s3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .s3side, .s3main { min-width: 0; }
+  .s3search { margin: 0 0 10px; }
+  .s3side { position: static; max-height: none; overflow: visible; background: none; padding: 10px 0 0; border-radius: 0; }
+  .s3brand { display: none; }
+  .s3side nav#s3nav { flex-direction: row; overflow-x: auto; gap: 6px; scrollbar-width: none; padding-bottom: 2px; }
+  .s3side nav#s3nav a { flex: none; background: #f5f5f7; border-radius: 999px; padding: 7px 14px; }
+  .s3side nav#s3nav a.on { background: #1d1d1f; color: #fff; box-shadow: none; } .s3side nav#s3nav a.on .si { color: #fff; }
+  .s3lbl, #s3cats, .s3app { display: none; }
+  .s3plat { margin-top: 10px; padding: 0; }
+  .s3head h1 { font-size: 32px; }
+  .s3grid, .s3stories, .s3spots, .s3priv { grid-template-columns: 1fr; }
+  .s3spots .s3spot:first-child:nth-last-child(n+2) { grid-column: auto; grid-row: auto; min-height: 300px; }
+  .s3story { min-height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) { .s3main.in > * { animation: none; } .s3story, .s3spot { transform: none !important; transition: none; } }
+
+/* Fenster über der Leiste oben (die hat z-index 40) */
+.dlg { z-index: 60; }

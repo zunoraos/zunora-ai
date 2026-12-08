@@ -22,7 +22,7 @@ nav.top { position: sticky; top: 0; z-index: 40; width: 100vw; max-width: none; 
   box-shadow: none; border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
 nav.top.scrolled { border-bottom-color: rgba(0, 0, 0, .08); }
 nav.top .brand { margin: 0; padding: 0; gap: 7px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; color: #1d1d1f; height: 44px; }
-nav.top .brand i { width: 20px; height: 20px; border-radius: 6px; box-shadow: none; background: linear-gradient(135deg, #8b5cf6, #3b82f6); }
+nav.top .brand i { width: 22px; height: 22px; border-radius: 6px; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .14); background: #fff url(zlogo.png) center / cover no-repeat; }
 nav.top a.l { padding: 0 8px; height: 44px; display: inline-flex; align-items: center; border-radius: 0; border: 0; font-size: 12px; font-weight: 400; color: rgba(0, 0, 0, .8); background: none !important; box-shadow: none !important; letter-spacing: -.01em; transition: color .3s; }
 nav.top a.l:hover, nav.top a.l.on { color: #000; }
 nav.top a.l.on { font-weight: 600; }
