@@ -181,7 +181,7 @@ const ZW = (() => {
     document.querySelectorAll('nav.top').forEach((nav) => {
       let b = nav.querySelector('.zid-chip');
       if (!b) { b = document.createElement('button'); b.className = 'zid-chip'; const lang = nav.querySelector('button.lang'); nav.insertBefore(b, lang); }
-      b.innerHTML = s ? `<i>${esc((s.display || s.name || '?').charAt(0).toUpperCase())}</i>@${esc(s.name)}` : `<i>ID</i>${T('Anmelden', 'Sign in')}`;
+      b.innerHTML = s ? `<i>${esc((s.display || s.name || '?').charAt(0).toUpperCase())}</i><span>@${esc(s.name)}</span>` : `<i>ID</i><span>${T('Anmelden', 'Sign in')}</span>`;
       b.title = s ? T('Deine Zunora ID', 'Your Zunora ID') : T('Mit Zunora ID anmelden', 'Sign in with Zunora ID');
     });
     document.dispatchEvent(new CustomEvent('zid-web', { detail: { loggedIn: !!s } }));

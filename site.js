@@ -26,7 +26,23 @@
     'konto.html': '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.2-3.3 3.8-5 7-5s5.8 1.7 7 5"/>',
     'entwickler.html': '<path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/>' };
   const nav = document.querySelector('nav.top');
-  if (nav && !document.querySelector('nav.tabbar')) {
+  // Webseite 4.0 (Apple-Stil): auf dem Handy ein Menü-Knopf rechts, das Menü klappt über die ganze Seite auf (statt Leiste unten)
+  if (nav && !nav.querySelector('.menu')) {
+    const b = document.createElement('button'); b.className = 'menu'; b.type = 'button'; b.setAttribute('aria-label', 'Menü'); b.innerHTML = '<span></span>';
+    nav.appendChild(b);
+    const m = document.createElement('div'); m.className = 'z-menu'; m.setAttribute('role', 'dialog');
+    const links = [...nav.querySelectorAll('a.l')];
+    m.innerHTML = `<a href="index.html"><span lang="de">Start</span><span lang="en">Home</span></a>` + links.map((a, i) => `<a href="${a.getAttribute('href')}" style="transition-delay:${(i + 1) * 30}ms">${a.innerHTML}</a>`).join('')
+      + `<small><span lang="de">Mehr von Zunora</span><span lang="en">More from Zunora</span></small><a class="s" href="abo.html">Zunora Plus</a><a class="s" href="datenschutz.html"><span lang="de">Datenschutz</span><span lang="en">Privacy</span></a><a class="s" href="impressum.html"><span lang="de">Impressum</span><span lang="en">Imprint</span></a>`;
+    document.body.appendChild(m);
+    const close = () => document.documentElement.classList.remove('menu-open');
+    b.onclick = () => document.documentElement.classList.toggle('menu-open');
+    m.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    addEventListener('resize', () => { if (innerWidth > 833) close(); });
+    const sc = () => nav.classList.toggle('scrolled', scrollY > 4); addEventListener('scroll', sc, { passive: true }); sc();
+  }
+  if (false && nav && !document.querySelector('nav.tabbar')) {
     const bar = document.createElement('nav'); bar.className = 'tabbar'; bar.setAttribute('aria-label', 'Navigation');
     bar.innerHTML = [...nav.querySelectorAll('a.l')].map((a) => { const h = a.getAttribute('href');
       return `<a href="${h}" class="${a.classList.contains('on') ? 'on' : ''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[h] || ''}</svg><span>${h === 'konto.html' ? 'Zunora ID' : a.innerHTML}</span></a>`; }).join('');
