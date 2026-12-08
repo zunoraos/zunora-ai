@@ -42,10 +42,88 @@ const ZW = (() => {
     const { code, text } = await raw('POST', '/auth/v1/token?grant_type=password', { email: n + '@nutzer.zunora.invalid', password });
     if (code !== 200) throw new Error(german(code, text));
     take(JSON.parse(text)); s.name = n; save();
+    try { const k = await unwrapKey(password, s.access); if (k) dk(k); } catch { }
     try { const p = JSON.parse((await raw('GET', `/rest/v1/profiles?id=eq.${s.uid}&select=username,display_name`, null, s.access)).text)[0]; if (p) { s.name = p.username || n; s.display = p.display_name || ''; save(); } } catch { }
     paint();
   }
-  async function signOut() { const t = await token(); if (t) await raw('POST', '/auth/v1/logout', null, t); s = null; save(); paint(); }
+  async function signOut(everywhere) { const t = await token(); if (t) await raw('POST', '/auth/v1/logout' + (everywhere ? '?scope=global' : ''), null, t); s = null; save(); dk(null); paint(); }
+
+  // ---- Persönlicher Daten-Schlüssel (wie ZIdCrypto in den Apps): mit dem Passwort ausgepackt, nur in dieser Browser-Sitzung gehalten.
+  // Damit kann die Konto-Seite das eigene verschlüsselte Profilbild zeigen und beim Passwortwechsel den Schlüssel neu einpacken.
+  const DK = 'zweb.zid.dk';
+  const b64 = (u) => btoa(String.fromCharCode(...new Uint8Array(u)));
+  const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  function dk(v) { try { if (v === undefined) { const x = sessionStorage.getItem(DK); return x ? unb64(x) : null; } v ? sessionStorage.setItem(DK, b64(v)) : sessionStorage.removeItem(DK); } catch { return null; } }
+  async function kek(password, salt, iter) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function aesKey(raw32) { return crypto.subtle.importKey('raw', raw32, 'AES-GCM', false, ['encrypt', 'decrypt']); }
+  async function openSealed(key, sealedB64) { const b = unb64(sealedB64); return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12))); }
+  async function seal(key, plain) { const iv = crypto.getRandomValues(new Uint8Array(12)); const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain)); const o = new Uint8Array(12 + c.length); o.set(iv); o.set(c, 12); return b64(o); }
+  /** Daten-Schlüssel mit dem Passwort auspacken (null = keiner angelegt oder falsches Passwort). */
+  async function unwrapKey(password, t) {
+    try {
+      const r = await raw('GET', '/rest/v1/zid_keys?select=wrapped,salt,iter&user_id=eq.' + s.uid, null, t);
+      const row = r.code === 200 ? JSON.parse(r.text)[0] : null; if (!row) return null;
+      const k = await openSealed(await kek(password, unb64(row.salt), row.iter || 210000), row.wrapped);
+      return k.length === 32 ? k : null;
+    } catch { return null; }
+  }
+  /** Passwort ändern: altes prüfen, Daten-Schlüssel mit dem neuen Passwort neu einpacken (sonst wären Notizen usw. weg). */
+  async function changePassword(oldPw, newPw) {
+    if ((newPw || '').length < 8) throw new Error(T('Das neue Passwort braucht mindestens 8 Zeichen.', 'The new password needs at least 8 characters.'));
+    const v = await raw('POST', '/auth/v1/token?grant_type=password', { email: s.name + '@nutzer.zunora.invalid', password: oldPw });
+    if (v.code !== 200) throw new Error(T('Das bisherige Passwort stimmt nicht.', 'The current password is wrong.'));
+    take(JSON.parse(v.text));
+    const t = await token();
+    const key = await unwrapKey(oldPw, t);
+    const r = await raw('PUT', '/auth/v1/user', { password: newPw }, t);
+    if (r.code < 200 || r.code > 299) throw new Error(german(r.code, r.text));
+    if (key) {
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const w = await seal(await kek(newPw, salt, 210000), key);
+      await raw('PATCH', '/rest/v1/zid_keys?user_id=eq.' + s.uid, { wrapped: w, salt: b64(salt), iter: 210000 }, t);
+      dk(key);
+    }
+  }
+  /** Eigenes Profilbild als Bild-Adresse (auch verschlüsselte Messenger-Bilder über die eigene Kopie). */
+  async function avatarSrc(path) {
+    const c = await conf();
+    if (!path) return null;
+    if (!path.endsWith('.zenc')) return c.url + '/storage/v1/object/public/avatars/' + path;
+    const k = dk(); if (!k) return null;
+    try {
+      const r = await rest('GET', '/rest/v1/zid_items?app=eq.zid&item_id=eq.profilbild&select=data,deleted');
+      const row = (r || [])[0]; if (!row || row.deleted) return null;
+      const o = JSON.parse(new TextDecoder().decode(await openSealed(await aesKey(k), row.data)));
+      return o.path === path && o.jpeg ? 'data:image/jpeg;base64,' + o.jpeg : null;
+    } catch { return null; }
+  }
+  /** REST am Zunora-ID-Server mit eigener Anmeldung (Antwort als JSON). */
+  async function rest(method, path, body, prefer) {
+    const t = await token(); if (!t) throw new Error(T('Bitte mit deiner Zunora ID anmelden.', 'Please sign in with your Zunora ID.'));
+    const c = await conf();
+    const h = { apikey: c.anon, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' }; if (prefer) h.Prefer = prefer;
+    let r; try { r = await fetch(c.url + path, { method, headers: h, body: body == null ? undefined : JSON.stringify(body), cache: 'no-store' }); } catch { throw new Error(T('Keine Verbindung.', 'No connection.')); }
+    const text = await r.text(); let j = null; try { j = text ? JSON.parse(text) : null; } catch { }
+    if (!r.ok) throw new Error((j && (j.message || j.error)) || german(r.status, text));
+    return j;
+  }
+  /** Server-Funktion (z. B. plus-kasse) mit eigener Anmeldung. */
+  async function fn(name, body) {
+    const j = await rest('POST', '/functions/v1/' + name, body || {});
+    if (j && j.error) throw new Error(j.error);
+    return j;
+  }
+  /** Profilbild hochladen (JPEG-Bytes) → Pfad. Der Messenger verschlüsselt es danach selbst neu. */
+  async function uploadAvatar(bytes) {
+    const t = await token(); const c = await conf();
+    const path = s.uid + '/' + crypto.randomUUID() + '.jpg';
+    const r = await fetch(c.url + '/storage/v1/object/avatars/' + path, { method: 'POST', headers: { apikey: c.anon, Authorization: 'Bearer ' + t, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' }, body: bytes });
+    if (!r.ok) throw new Error(german(r.status, await r.text()));
+    return path;
+  }
   async function rpc(fn, body) {
     const t = await token(); if (!t) throw new Error(T('Bitte mit deiner Zunora ID anmelden.', 'Please sign in with your Zunora ID.'));
     const { code, text } = await raw('POST', '/rest/v1/rpc/' + fn, body || {}, t);
@@ -115,5 +193,5 @@ const ZW = (() => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
   if (s) token();
 
-  return { get loggedIn() { return !!s; }, get name() { return s ? s.name : ''; }, get uid() { return s ? s.uid : ''; }, login, signOut, rpc, play, toast, token, conf, T, esc };
+  return { get loggedIn() { return !!s; }, get name() { return s ? s.name : ''; }, set name(v) { if (s) { s.name = v; save(); paint(); } }, get uid() { return s ? s.uid : ''; }, get hasKey() { return !!dk(); }, login, signOut, rpc, rest, fn, changePassword, avatarSrc, uploadAvatar, play, toast, token, conf, T, esc };
 })();
